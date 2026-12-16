@@ -1,0 +1,67 @@
+{
+	"geode": "4.10.2",
+	"gd": {
+		"win": "2.2074"
+	},
+	"version": "v0.4.0",
+	"id": "yourname.ufo-orb-follow",
+	"name": "UFO Orb Follow",
+	"developer": "yourname",
+	"description": "Auto-steers the UFO to the center of black orbs and can lock it there.",
+	"tags": [
+		"cheat",
+		"gameplay"
+	],
+	"settings": {
+		"enabled": {
+			"name": "Enabled",
+			"type": "bool",
+			"default": false
+		},
+		"toggle-key": {
+			"name": "Toggle key",
+			"description": "Press this key in a level to turn the mod on or off. Examples: K, F6, =",
+			"type": "string",
+			"default": "K"
+		},
+		"macro-safe": {
+			"name": "Clicks only (macro / xdBot)",
+			"description": "Only sends real clicks (no teleporting) so a macro recorder like xdBot can record and replay it. Overrides Lock on orb.",
+			"type": "bool",
+			"default": true
+		},
+		"lock-mode": {
+			"name": "Lock on orb (never leave)",
+			"description": "Pins the UFO to the orb's center height (teleports it). Only used when 'Clicks only' is off; cannot be recorded in a macro.",
+			"type": "bool",
+			"default": true
+		},
+		"lock-radius": {
+			"name": "Lock radius (units)",
+			"description": "Horizontal distance around the orb where the UFO stays locked. 30 units = 1 block.",
+			"type": "int",
+			"default": 60,
+			"min": 15,
+			"max": 300
+		},
+		"orb-id": {
+			"name": "Black orb object ID",
+			"description": "Object ID to follow. Default 1330. Check it in the editor if it does not react.",
+			"type": "int",
+			"default": 1330
+		},
+		"range": {
+			"name": "Look-ahead range (units)",
+			"description": "How far ahead of the UFO to look for an orb. 30 units = 1 block.",
+			"type": "int",
+			"default": 300,
+			"min": 60,
+			"max": 900
+		},
+		"hit-orb": {
+			"name": "Click the orb when centered",
+			"type": "bool",
+			"default": true
+		}
+	}
+}
