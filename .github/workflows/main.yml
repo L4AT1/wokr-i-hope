@@ -1,0 +1,25 @@
+name: Build Geode Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: false
+          sdk: v4.10.2
+          bindings: geode-sdk/bindings
+          bindings-ref: 262722335fa38846bd3df71ea6cad2d615534b6e
+          configure-args: -DSKIP_BUILDING_CODEGEN=OFF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ufo-orb-follow-2074-geode
+          path: ./build/*.geode
